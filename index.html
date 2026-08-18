@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro Lens Portal - Hand Tracking Filter</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">
+        <span class="title-glow">RETRO</span>LENS PORTAL
+      </h1>
+      <p class="app-subtitle">Hand Tracking Filter Camera</p>
+    </header>
+
+    <div class="main-wrapper">
+      <div class="canvas-container">
+        <video id="video" class="hidden" playsinline></video>
+        <canvas id="canvas"></canvas>
+        <canvas id="filterCanvas" class="hidden"></canvas>
+        <div id="loading" class="loading-overlay">
+          <div class="loading-spinner"></div>
+          <p>Loading MediaPipe Hands Model...</p>
+        </div>
+        <div id="status" class="status-bar">
+          <span id="statusText">Initializing webcam...</span>
+          <span id="fpsCounter" class="fps">-- FPS</span>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-section">
+          <h3>🎨 Filter Portal</h3>
+          <div id="filterButtons" class="filter-buttons"></div>
+          <div class="current-filter">
+            <span class="label">Active:</span>
+            <span id="currentFilterName" class="filter-name">SKETCH</span>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>🤚 Gesture Control</h3>
+          <div class="gesture-info">
+            <div class="gesture-item">
+              <span class="gesture-icon">👆✋</span>
+              <span>Buka kedua tangan untuk membuat portal dengan jempol & kelingking</span>
+            </div>
+            <div class="gesture-item">
+              <span class="gesture-icon">🤏</span>
+              <span>Sentuhkan jempol + telunjuk (pinch) untuk ganti filter</span>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="gestureToggle" checked />
+            <span>Aktifkan Gesture Pinch</span>
+          </label>
+        </div>
+
+        <div class="panel-section">
+          <h3>⚙️ Pengaturan</h3>
+          <label class="toggle-row">
+            <input type="checkbox" id="mirrorToggle" checked />
+            <span>Mirror / Flip Webcam</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="skeletonToggle" />
+            <span>Tampilkan Skeleton Tangan</span>
+          </label>
+          <div class="slider-row">
+            <label>Neon Border Width</label>
+            <input type="range" id="borderWidth" min="2" max="10" value="4" />
+          </div>
+          <div class="slider-row">
+            <label>Portal Intensity</label>
+            <input type="range" id="intensity" min="1" max="100" value="100" />
+          </div>
+        </div>
+
+        <div class="panel-section tips">
+          <h3>💡 Tips</h3>
+          <ul>
+            <li>Pastikan kedua tangan terlihat jelas di kamera</li>
+            <li>Area portal = 4 titik ujung jempol & kelingking</li>
+            <li>Filter hanya diterapkan di dalam polygon portal</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
